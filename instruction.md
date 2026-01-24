@@ -1,0 +1,3 @@
+  from the follow  first see the alrealdy if built in funcitons , widgets and error files or also follwothe  @app_theme.dart  and aslos seee teh constant , core and common  to follow the similarity and make the app ui same ,like teh snackbar aleady in the lib/ common widgets and also others  make app localization in teh @asset/tran@app_localization.dart lization like the sindhi, urdu , english app is integrated  ,  for making new file remmeber seperate teh widgets to teh widgets folder liek the contorller, models, screen , widgtes to their folders before editing use the withvalue instead of withOpcacity if you use see teh widgets and other files and don't add more comments lines 
+
+
