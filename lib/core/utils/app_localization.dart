@@ -1,6 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:convert';
 
 class AppLocalizations {
   final Locale locale;
@@ -15,43 +15,22 @@ class AppLocalizations {
   static const LocalizationsDelegate<AppLocalizations> delegate =
       _AppLocalizationsDelegate();
 
+  static const List<Locale> supportedLocales = [Locale('id', 'ID')];
+
   Future<bool> load() async {
-    String languageCode = locale.languageCode;
-    String countryCode = locale.countryCode ?? '';
-
-    String fileName = countryCode.isNotEmpty
-        ? '$languageCode-$countryCode'
-        : languageCode;
-
-    String jsonString;
-    try {
-      jsonString = await rootBundle.loadString(
-        'assets/translations/$fileName.json',
-      );
-    } catch (e) {
-      jsonString = await rootBundle.loadString(
-        'assets/translations/en-US.json',
-      );
-    }
-
-    Map<String, dynamic> jsonMap = json.decode(jsonString);
-
+    final jsonString = await rootBundle.loadString(
+      'assets/translations/id-ID.json',
+    );
+    final Map<String, dynamic> jsonMap = json.decode(jsonString);
     _localizedStrings = jsonMap.map(
       (key, value) => MapEntry(key, value.toString()),
     );
-
     return true;
   }
 
   String translate(String key) {
     return _localizedStrings[key] ?? key;
   }
-
-  static const List<Locale> supportedLocales = [
-    Locale('en', 'US'),
-    Locale('ur', 'PK'),
-    Locale('sd', 'PK'),
-  ];
 }
 
 class _AppLocalizationsDelegate
@@ -59,15 +38,11 @@ class _AppLocalizationsDelegate
   const _AppLocalizationsDelegate();
 
   @override
-  bool isSupported(Locale locale) {
-    return AppLocalizations.supportedLocales.any(
-      (l) => l.languageCode == locale.languageCode,
-    );
-  }
+  bool isSupported(Locale locale) => locale.languageCode == 'id';
 
   @override
   Future<AppLocalizations> load(Locale locale) async {
-    AppLocalizations localizations = AppLocalizations(locale);
+    final localizations = AppLocalizations(const Locale('id', 'ID'));
     await localizations.load();
     return localizations;
   }
