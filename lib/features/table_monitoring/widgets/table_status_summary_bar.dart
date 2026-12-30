@@ -5,14 +5,12 @@ import 'package:tracko/core/utils/app_localization.dart';
 class TableStatusSummaryBar extends StatelessWidget {
   final int emptyCount;
   final int occupiedCount;
-  final int needsCleaningCount;
   final bool compact;
 
   const TableStatusSummaryBar({
     super.key,
     required this.emptyCount,
     required this.occupiedCount,
-    required this.needsCleaningCount,
     this.compact = false,
   });
 
@@ -49,13 +47,6 @@ class TableStatusSummaryBar extends StatelessWidget {
             color: AppColors.tableOccupied,
             label: localization.translate('status_occupied_short'),
             count: occupiedCount,
-            compact: compact,
-          ),
-          SizedBox(width: compact ? 10 : 8),
-          _SummaryChip(
-            color: AppColors.tableNeedsCleaning,
-            label: localization.translate('status_needs_cleaning_short'),
-            count: needsCleaningCount,
             compact: compact,
           ),
         ],

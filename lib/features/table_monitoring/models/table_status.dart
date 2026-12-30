@@ -1,7 +1,6 @@
 enum TableStatus {
   empty,
   occupied,
-  needsCleaning,
 }
 
 extension TableStatusX on TableStatus {
@@ -11,8 +10,6 @@ extension TableStatusX on TableStatus {
         return 'status_empty';
       case TableStatus.occupied:
         return 'status_occupied';
-      case TableStatus.needsCleaning:
-        return 'status_needs_cleaning';
     }
   }
 
@@ -22,8 +19,6 @@ extension TableStatusX on TableStatus {
         return 'KOSONG';
       case TableStatus.occupied:
         return 'TERISI';
-      case TableStatus.needsCleaning:
-        return 'PERLU DIBERSIHKAN';
     }
   }
 }

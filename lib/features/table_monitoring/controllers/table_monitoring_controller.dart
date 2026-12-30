@@ -5,7 +5,6 @@ import 'package:tracko/features/table_monitoring/models/normalized_rect.dart';
 import 'package:tracko/features/table_monitoring/models/table_monitor_state.dart';
 import 'package:tracko/features/table_monitoring/models/table_status.dart';
 import 'package:tracko/features/table_monitoring/models/table_zone.dart';
-import 'package:tracko/features/table_monitoring/services/cleanliness_detector.dart';
 import 'package:tracko/features/table_monitoring/services/table_zone_storage_service.dart';
 import 'package:tracko/features/table_monitoring/utils/coordinate_mapper.dart';
 import 'package:tracko/features/table_monitoring/utils/table_status_evaluator.dart';
@@ -49,17 +48,11 @@ class TableMonitoringController extends ChangeNotifier {
   String? get errorKey => _errorKey;
   Duration get debounceDuration => _evaluator.debounceDuration;
   double get confidenceThreshold => _evaluator.confidenceThreshold;
-  bool get isCleanlinessModelAvailable =>
-      _evaluator.cleanlinessDetector.isModelAvailable;
-  TableCleanlinessDetector get cleanlinessDetector =>
-      _evaluator.cleanlinessDetector;
 
   int get emptyCount =>
       _tables.where((t) => t.status == TableStatus.empty).length;
   int get occupiedCount =>
       _tables.where((t) => t.status == TableStatus.occupied).length;
-  int get needsCleaningCount =>
-      _tables.where((t) => t.status == TableStatus.needsCleaning).length;
 
   int get detectedPersonCount => _mappedDetections
       .where((d) => d.isPerson && d.confidence >= _evaluator.confidenceThreshold)

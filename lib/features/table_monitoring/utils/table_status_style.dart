@@ -11,8 +11,6 @@ class TableStatusStyle {
         return AppColors.tableEmpty;
       case TableStatus.occupied:
         return AppColors.tableOccupied;
-      case TableStatus.needsCleaning:
-        return AppColors.tableNeedsCleaning;
     }
   }
 
@@ -22,8 +20,6 @@ class TableStatusStyle {
         return Icons.event_seat_outlined;
       case TableStatus.occupied:
         return Icons.person;
-      case TableStatus.needsCleaning:
-        return Icons.cleaning_services;
     }
   }
 }

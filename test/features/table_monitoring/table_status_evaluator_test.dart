@@ -4,22 +4,7 @@ import 'package:tracko/features/table_monitoring/models/normalized_rect.dart';
 import 'package:tracko/features/table_monitoring/models/table_monitor_state.dart';
 import 'package:tracko/features/table_monitoring/models/table_status.dart';
 import 'package:tracko/features/table_monitoring/models/table_zone.dart';
-import 'package:tracko/features/table_monitoring/services/cleanliness_detector.dart';
 import 'package:tracko/features/table_monitoring/utils/table_status_evaluator.dart';
-
-class _FakeDirtyDishDetector implements TableCleanlinessDetector {
-  final bool dirty;
-  const _FakeDirtyDishDetector(this.dirty);
-
-  @override
-  bool get isModelAvailable => true;
-
-  @override
-  bool? checkNeedsCleaning({
-    required TableZone zone,
-    required List<DetectedObject> detections,
-  }) => dirty;
-}
 
 DetectedObject _personAtBottom({
   required double centerX,
@@ -225,45 +210,6 @@ void main() {
 
       state = evaluator.evaluateZone(state, const [], atMs(5000));
       expect(state.status, TableStatus.empty);
-    });
-  });
-
-  group('Needs cleaning structure without false positives', () {
-    test('NoOpCleanlinessDetector never triggers needsCleaning', () {
-      const enabledZone = TableZone(
-        id: 't3',
-        name: 'Meja 3',
-        rect: NormalizedRect(left: 0.1, top: 0.1, right: 0.5, bottom: 0.5),
-        dirtyDishDetectionEnabled: true,
-      );
-      final plate = _personAtBottom(
-        centerX: 0.3,
-        bottomY: 0.3,
-        className: 'bowl',
-      );
-      var state = const TableMonitorState(zone: enabledZone);
-
-      state = evaluator.evaluateZone(state, [plate], atMs(0));
-      state = evaluator.evaluateZone(state, [plate], atMs(10000));
-      expect(state.status, TableStatus.empty);
-      expect(evaluator.cleanlinessDetector.isModelAvailable, isFalse);
-    });
-
-    test('supports future custom cleanliness detector when enabled', () {
-      const customEvaluator = TableStatusEvaluator(
-        cleanlinessDetector: _FakeDirtyDishDetector(true),
-      );
-      const enabledZone = TableZone(
-        id: 't3',
-        name: 'Meja 3',
-        rect: NormalizedRect(left: 0.1, top: 0.1, right: 0.5, bottom: 0.5),
-        dirtyDishDetectionEnabled: true,
-      );
-      var state = const TableMonitorState(zone: enabledZone);
-
-      state = customEvaluator.evaluateZone(state, const [], atMs(0));
-      state = customEvaluator.evaluateZone(state, const [], atMs(5000));
-      expect(state.status, TableStatus.needsCleaning);
     });
   });
 

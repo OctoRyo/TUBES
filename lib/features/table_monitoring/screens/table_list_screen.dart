@@ -104,37 +104,8 @@ class TableListScreen extends StatelessWidget {
                 child: TableStatusSummaryBar(
                   emptyCount: controller.emptyCount,
                   occupiedCount: controller.occupiedCount,
-                  needsCleaningCount: controller.needsCleaningCount,
                 ),
               ),
-              if (!controller.isCleanlinessModelAvailable)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 4,
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.info_outline,
-                        size: 16,
-                        color: AppColors.textSecondary,
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          localization.translate(
-                            'cleanliness_model_unavailable',
-                          ),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               Expanded(
                 child: controller.tables.isEmpty
                     ? Center(

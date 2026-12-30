@@ -17,7 +17,6 @@ class AppColors {
 
   static const Color tableEmpty = Color(0xFF2E7D32);
   static const Color tableOccupied = Color(0xFFD32F2F);
-  static const Color tableNeedsCleaning = Color(0xFFF57C00);
 
   static const Color debugPersonBox = Color(0xFF00E5FF);
   static const Color debugPersonInside = Color(0xFFFF1744);

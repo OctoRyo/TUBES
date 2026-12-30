@@ -2,19 +2,16 @@ import 'package:tracko/features/table_monitoring/models/detected_object.dart';
 import 'package:tracko/features/table_monitoring/models/table_monitor_state.dart';
 import 'package:tracko/features/table_monitoring/models/table_status.dart';
 import 'package:tracko/features/table_monitoring/models/table_zone.dart';
-import 'package:tracko/features/table_monitoring/services/cleanliness_detector.dart';
 
 class TableStatusEvaluator {
   final Duration debounceDuration;
   final Duration dropoutTolerance;
   final double confidenceThreshold;
-  final TableCleanlinessDetector cleanlinessDetector;
 
   const TableStatusEvaluator({
     this.debounceDuration = const Duration(seconds: 5),
     this.dropoutTolerance = const Duration(seconds: 1),
     this.confidenceThreshold = 0.45,
-    this.cleanlinessDetector = const NoOpCleanlinessDetector(),
   });
 
   bool isZoneOccupied(TableZone zone, List<DetectedObject> detections) {
@@ -31,40 +28,15 @@ class TableStatusEvaluator {
     return false;
   }
 
-  TableStatus resolveDesiredStatus(
-    TableZone zone,
-    List<DetectedObject> detections,
-    bool rawOccupied,
-  ) {
-    if (rawOccupied) {
-      return TableStatus.occupied;
-    }
-
-    if (cleanlinessDetector.isModelAvailable &&
-        zone.dirtyDishDetectionEnabled) {
-      final needsCleaning = cleanlinessDetector.checkNeedsCleaning(
-        zone: zone,
-        detections: detections,
-      );
-      if (needsCleaning == true) {
-        return TableStatus.needsCleaning;
-      }
-    }
-
-    return TableStatus.empty;
-  }
-
   TableMonitorState evaluateZone(
     TableMonitorState current,
     List<DetectedObject> detections,
     DateTime now,
   ) {
     final rawOccupied = isZoneOccupied(current.zone, detections);
-    final desiredStatus = resolveDesiredStatus(
-      current.zone,
-      detections,
-      rawOccupied,
-    );
+    final desiredStatus = rawOccupied
+        ? TableStatus.occupied
+        : TableStatus.empty;
 
     if (desiredStatus == current.status) {
       if (!current.hasPendingTransition) {

@@ -4,27 +4,22 @@ class TableZone {
   final String id;
   final String name;
   final NormalizedRect rect;
-  final bool dirtyDishDetectionEnabled;
 
   const TableZone({
     required this.id,
     required this.name,
     required this.rect,
-    this.dirtyDishDetectionEnabled = false,
   });
 
   TableZone copyWith({
     String? id,
     String? name,
     NormalizedRect? rect,
-    bool? dirtyDishDetectionEnabled,
   }) {
     return TableZone(
       id: id ?? this.id,
       name: name ?? this.name,
       rect: rect ?? this.rect,
-      dirtyDishDetectionEnabled:
-          dirtyDishDetectionEnabled ?? this.dirtyDishDetectionEnabled,
     );
   }
 
@@ -33,7 +28,6 @@ class TableZone {
       'id': id,
       'name': name,
       'rect': rect.toJson(),
-      'dirtyDishDetectionEnabled': dirtyDishDetectionEnabled,
     };
   }
 
@@ -42,8 +36,6 @@ class TableZone {
       id: json['id'] as String,
       name: json['name'] as String,
       rect: NormalizedRect.fromJson(json['rect'] as Map<String, dynamic>),
-      dirtyDishDetectionEnabled:
-          json['dirtyDishDetectionEnabled'] as bool? ?? false,
     );
   }
 
@@ -53,10 +45,9 @@ class TableZone {
         other is TableZone &&
             id == other.id &&
             name == other.name &&
-            rect == other.rect &&
-            dirtyDishDetectionEnabled == other.dirtyDishDetectionEnabled;
+            rect == other.rect;
   }
 
   @override
-  int get hashCode => Object.hash(id, name, rect, dirtyDishDetectionEnabled);
+  int get hashCode => Object.hash(id, name, rect);
 }

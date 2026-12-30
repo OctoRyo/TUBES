@@ -399,7 +399,6 @@ class _TableMonitorScreenState extends State<TableMonitorScreen>
                         child: TableStatusSummaryBar(
                           emptyCount: controller.emptyCount,
                           occupiedCount: controller.occupiedCount,
-                          needsCleaningCount: controller.needsCleaningCount,
                           compact: true,
                         ),
                       ),
