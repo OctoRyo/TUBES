@@ -4,6 +4,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:tracko/core/theme/app_theme.dart';
 import 'package:tracko/core/utils/app_localization.dart';
+import 'package:tracko/features/customer_monitoring/controllers/customer_monitoring_controller.dart';
+import 'package:tracko/features/customer_monitoring/screens/customer_monitor_screen.dart';
+import 'package:tracko/features/customer_monitoring/widgets/app_navigation_shell.dart';
 import 'package:tracko/features/table_monitoring/controllers/table_monitoring_controller.dart';
 import 'package:tracko/features/table_monitoring/screens/table_monitor_screen.dart';
 
@@ -18,8 +21,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => TableMonitoringController(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TableMonitoringController()),
+        ChangeNotifierProvider(create: (_) => CustomerMonitoringController()),
+      ],
       child: MaterialApp(
         title: 'Pantau Meja',
         debugShowCheckedModeBanner: false,
@@ -34,7 +40,10 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        home: const TableMonitorScreen(),
+        home: const AppNavigationShell(
+          tableMonitorScreen: TableMonitorScreen(),
+          customerMonitorScreen: CustomerMonitorScreen(),
+        ),
       ),
     );
   }
